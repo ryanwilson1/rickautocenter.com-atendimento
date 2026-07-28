@@ -1,0 +1,2105 @@
+<!--
+  ============================================================
+  RICK AUTO CENTER — Página de atendimento via WhatsApp
+  ============================================================
+  Arquivo único e autossuficiente: HTML, CSS, JavaScript e a
+  logo estão todos aqui dentro. Basta hospedar este arquivo.
+
+  Onde mexer:
+  . Número do WhatsApp .... procure por  var TELEFONE
+  . Cores ................. procure por  :root
+  . Logo .................. procure por  --logo
+  . Carro 3D .............. procure por  CARRO 3D
+  . Serviços .............. procure por  grade-servicos
+  ============================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Rick Auto Center | Atendimento Rápido</title>
+  <meta name="description"
+    content="Solicite atendimento para seu veículo diretamente pelo WhatsApp da Rick Auto Center.">
+  <meta name="theme-color" content="#C91214">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Rick Auto Center">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Rick Auto Center">
+  <meta property="og:title" content="Rick Auto Center | Atendimento Rápido">
+  <meta property="og:description"
+    content="Solicite atendimento para seu veículo diretamente pelo WhatsApp da Rick Auto Center.">
+  <!-- Ao publicar, aponte para uma imagem de capa real (1200x630px). A prévia do link
+       no WhatsApp e no Instagram não aceita imagem embutida no arquivo:
+  <meta property="og:image" content="https://seusite.com.br/capa.jpg">
+  <meta property="og:url" content="https://seusite.com.br/">
+  <link rel="canonical" href="https://seusite.com.br/"> -->
+
+  <link rel="icon" type="image/png" href="data:image/png;base64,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">
+
+  <!-- ==========================================================
+       ESTILOS
+  =========================================================== -->
+  <style>
+/* =============================================================
+   RICK AUTO CENTER — sistema visual
+   Tons vermelhos da marca sobre branco e cinza muito claro.
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   1. TOKENS
+------------------------------------------------------------- */
+:root {
+  /* superfícies */
+  --branco: #ffffff;
+  --nevoa: #fbf6f6;
+  --borda: #ece1e1;
+
+  /* tons vermelhos da marca */
+  --vermelho-claro: #fdecec;
+  --vermelho-suave: #f6c9cb;
+  --vermelho-vivo: #e4262e;
+  --vermelho: #c91214;
+  --vermelho-fundo: #9b0a11;
+  --vermelho-tinta: #6d0a10;
+
+  /* texto */
+  --tinta: #1f1416;
+  --tinta-media: #6b5a5c;
+  --tinta-tenue: #7e6d6f;
+
+  /* logo da marca */
+  /* logo embutida no arquivo (PNG em base64) */
+  --logo: url(data:image/png;base64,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);
+
+  /* estados */
+  --erro: #c0170e;
+  --verde: #25d366;
+  --verde-escuro: #1da851;
+
+  /* tipografia */
+  --fonte: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fonte-tecnica: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* escala de espaçamento — tudo no múltiplo de 4 */
+  --e1: .25rem;
+  --e2: .5rem;
+  --e3: .75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2rem;
+  --e7: 3rem;
+  --e8: 4rem;
+
+  /* ritmo vertical único para todas as seções */
+  --secao: clamp(3.5rem, 8vw, 6rem);
+
+  /* formas */
+  --raio-p: 12px;
+  --raio-m: 16px;
+  --raio-g: 22px;
+
+  /* profundidade */
+  --sombra-1: 0 1px 2px rgba(31, 20, 22, .05), 0 6px 16px -8px rgba(31, 20, 22, .10);
+  --sombra-2: 0 2px 4px rgba(31, 20, 22, .04), 0 18px 40px -18px rgba(31, 20, 22, .20);
+  --sombra-3: 0 4px 10px rgba(31, 20, 22, .05), 0 36px 64px -28px rgba(31, 20, 22, .28);
+  --sombra-vermelha: 0 10px 24px -10px rgba(201, 18, 20, .55);
+
+  --transicao: 220ms cubic-bezier(.22, .61, .36, 1);
+}
+
+/* -------------------------------------------------------------
+   2. BASE
+------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--fonte);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--tinta);
+  background: var(--branco);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(201, 18, 20, .4);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* uma única medida de container para a página inteira */
+.container {
+  width: min(1040px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.pular-link {
+  position: absolute;
+  left: 50%;
+  top: -100px;
+  transform: translateX(-50%);
+  z-index: 100;
+  padding: var(--e3) var(--e5);
+  background: var(--vermelho);
+  color: var(--branco);
+  border-radius: 0 0 var(--raio-p) var(--raio-p);
+  text-decoration: none;
+  transition: top var(--transicao);
+}
+
+.pular-link:focus {
+  top: 0;
+}
+
+/* -------------------------------------------------------------
+   3. TIPOGRAFIA DE APOIO
+------------------------------------------------------------- */
+.sobretitulo {
+  font-family: var(--fonte-tecnica);
+  font-size: .75rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--vermelho);
+  font-weight: 600;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: .45rem .95rem .45rem .8rem;
+  border: 1px solid var(--borda);
+  background: var(--branco);
+  border-radius: 999px;
+  box-shadow: var(--sombra-1);
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--tinta-media);
+}
+
+.etiqueta__ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--verde);
+  animation: pulso 2.4s ease-out infinite;
+}
+
+@keyframes pulso {
+
+  0%,
+  70%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, .55);
+  }
+
+  35% {
+    box-shadow: 0 0 0 7px rgba(37, 211, 102, 0);
+  }
+}
+
+/* -------------------------------------------------------------
+   4. CABEÇALHO
+------------------------------------------------------------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transicao), background var(--transicao);
+}
+
+.cabecalho.esta-rolado {
+  border-bottom-color: var(--borda);
+  background: rgba(255, 255, 255, .93);
+}
+
+.cabecalho__interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e4);
+  height: 68px;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e3);
+  text-decoration: none;
+}
+
+/* a logo já vem com fundo escuro: só arredondamos as bordas */
+.marca__logo {
+  display: block;
+  flex-shrink: 0;
+  width: 46px;
+  height: 44px;
+  border-radius: 11px;
+  background-color: #251113;
+  background-image: var(--logo);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: var(--sombra-1);
+}
+
+.marca__texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.marca__texto strong {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--tinta);
+  white-space: nowrap;
+}
+
+.marca__texto small {
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--tinta-tenue);
+}
+
+/* -------------------------------------------------------------
+   5. BOTÕES
+------------------------------------------------------------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transicao), box-shadow var(--transicao),
+    background var(--transicao), color var(--transicao), opacity var(--transicao);
+}
+
+.botao--suave {
+  padding: .6rem 1.25rem;
+  font-size: .9375rem;
+  color: var(--vermelho);
+  background: var(--vermelho-claro);
+}
+
+.botao--suave:hover {
+  background: #fbdcdc;
+  transform: translateY(-1px);
+}
+
+.botao--principal {
+  width: 100%;
+  padding: 1.15rem var(--e5);
+  font-size: 1.0625rem;
+  color: var(--branco);
+  background: linear-gradient(180deg, var(--vermelho-vivo) -30%, var(--vermelho) 55%, var(--vermelho-fundo) 100%);
+  box-shadow: var(--sombra-vermelha);
+}
+
+.botao--principal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -12px rgba(201, 18, 20, .7);
+}
+
+.botao--principal:active {
+  transform: scale(.985);
+  box-shadow: 0 6px 14px -8px rgba(201, 18, 20, .7);
+}
+
+.botao--principal:disabled {
+  cursor: default;
+  opacity: .7;
+  transform: none;
+}
+
+.botao__icone {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------
+   6. ABERTURA
+------------------------------------------------------------- */
+.hero {
+  position: relative;
+  padding-block: var(--secao);
+  background:
+    radial-gradient(60% 55% at 50% 8%, rgba(201, 18, 20, .10) 0%, rgba(201, 18, 20, 0) 70%),
+    linear-gradient(180deg, var(--branco) 0%, var(--nevoa) 100%);
+  overflow: hidden;
+}
+
+.hero__interno {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--e5);
+}
+
+/* título e subtítulo alinhados como um bloco único */
+.hero__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e3);
+}
+
+.hero__titulo {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  font-weight: 700;
+  color: var(--tinta);
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.hero__saudacao {
+  display: block;
+  margin-bottom: var(--e2);
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+  color: var(--vermelho);
+  letter-spacing: -.02em;
+}
+
+.hero__mao {
+  display: inline-block;
+  transform-origin: 70% 80%;
+  animation: acenar 2.8s ease-in-out .6s infinite;
+}
+
+@keyframes acenar {
+
+  0%,
+  62%,
+  100% {
+    transform: rotate(0);
+  }
+
+  68% {
+    transform: rotate(16deg);
+  }
+
+  76% {
+    transform: rotate(-10deg);
+  }
+
+  84% {
+    transform: rotate(12deg);
+  }
+
+  92% {
+    transform: rotate(-6deg);
+  }
+}
+
+.hero__subtitulo {
+  max-width: 44ch;
+  font-size: clamp(1rem, 2.2vw, 1.125rem);
+  color: var(--tinta-media);
+  text-wrap: pretty;
+}
+
+/* selos alinhados na mesma linha de base */
+.selos {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--e2) var(--e6);
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  font-size: .9375rem;
+  font-weight: 500;
+  color: var(--tinta-media);
+}
+
+.selo__icone {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--vermelho);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------
+   7. CARRO 3D
+------------------------------------------------------------- */
+.palco {
+  width: min(620px, 100%);
+  /* a perspectiva vive aqui: é ela que dá profundidade real à cena */
+  perspective: 1100px;
+}
+
+.cena {
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 68%;
+  animation: orbitar 9s ease-in-out infinite;
+}
+
+/* câmera girando lentamente em torno do carro */
+@keyframes orbitar {
+
+  0%,
+  100% {
+    transform: rotateY(-9deg) rotateX(3.5deg);
+  }
+
+  50% {
+    transform: rotateY(9deg) rotateX(1deg);
+  }
+}
+
+/* carroceria subindo e descendo de leve */
+.carro {
+  animation: flutuar 3.4s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* rodas girando */
+.roda__raios {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: girar .85s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* asfalto correndo para trás */
+.pista__tracos {
+  animation: correr-pista 1.1s linear infinite;
+}
+
+@keyframes correr-pista {
+  to {
+    stroke-dashoffset: -152;
+  }
+}
+
+/* sombra acompanhando a flutuação */
+.sombra {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: respirar-sombra 3.4s ease-in-out infinite;
+}
+
+@keyframes respirar-sombra {
+
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: .3;
+  }
+
+  50% {
+    transform: scaleX(.93);
+    opacity: .2;
+  }
+}
+
+/* brilho varrendo a lataria */
+.brilho {
+  animation: varrer 5s ease-in-out infinite;
+}
+
+@keyframes varrer {
+  0% {
+    transform: translateX(-260px) skewX(-22deg);
+  }
+
+  55%,
+  100% {
+    transform: translateX(780px) skewX(-22deg);
+  }
+}
+
+/* riscos de velocidade */
+.risco {
+  animation: riscar 1.6s ease-in-out infinite;
+}
+
+.risco:nth-of-type(2) {
+  animation-delay: .25s;
+}
+
+.risco:nth-of-type(3) {
+  animation-delay: .5s;
+}
+
+@keyframes riscar {
+
+  0%,
+  100% {
+    opacity: .12;
+    transform: translateX(0);
+  }
+
+  50% {
+    opacity: .8;
+    transform: translateX(-16px);
+  }
+}
+
+/* lanterna traseira pulsando */
+.lanterna {
+  animation: brilho-lanterna 2.2s ease-in-out infinite;
+}
+
+@keyframes brilho-lanterna {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .55;
+  }
+}
+
+/* -------------------------------------------------------------
+   8. SEÇÕES
+------------------------------------------------------------- */
+.secao {
+  padding-block: var(--secao);
+}
+
+.secao--nevoa {
+  background: var(--nevoa);
+  border-block: 1px solid var(--borda);
+}
+
+.secao__cabecalho {
+  text-align: center;
+  max-width: 46ch;
+  margin-inline: auto;
+  margin-bottom: var(--e7);
+}
+
+.secao__titulo {
+  margin-top: var(--e2);
+  font-size: clamp(1.5rem, 4vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+/* -------------------------------------------------------------
+   9. CARTÃO DE ATENDIMENTO
+------------------------------------------------------------- */
+.cartao {
+  width: min(620px, 100%);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-g);
+  box-shadow: var(--sombra-3);
+}
+
+.progresso {
+  margin-bottom: var(--e6);
+}
+
+.progresso__linha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e4);
+  margin-bottom: var(--e2);
+}
+
+.progresso__rotulo {
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--tinta);
+  letter-spacing: -.01em;
+  transition: color var(--transicao);
+}
+
+.progresso__valor {
+  font-family: var(--fonte-tecnica);
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--vermelho);
+  font-variant-numeric: tabular-nums;
+}
+
+.progresso__trilha {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--vermelho-claro);
+  overflow: hidden;
+}
+
+.progresso__barra {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--vermelho-vivo), var(--vermelho));
+  transition: width 420ms cubic-bezier(.22, .61, .36, 1), background 300ms ease;
+}
+
+.progresso.esta-completo .progresso__valor,
+.progresso.esta-completo .progresso__rotulo {
+  color: var(--verde-escuro);
+}
+
+.progresso.esta-completo .progresso__barra {
+  background: linear-gradient(90deg, #4ade80, var(--verde-escuro));
+}
+
+/* -------------------------------------------------------------
+   10. FORMULÁRIO
+------------------------------------------------------------- */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e5);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+}
+
+.campo__rotulo {
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--tinta);
+  letter-spacing: -.01em;
+}
+
+.campo__entrada {
+  width: 100%;
+  padding: .95rem 1.1rem;
+  font-size: 1rem;
+  color: var(--tinta);
+  background: var(--nevoa);
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio-m);
+  transition: background var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.campo__entrada::placeholder {
+  color: #a89596;
+}
+
+.campo__entrada:hover {
+  background: #f7efef;
+}
+
+.campo__entrada:focus {
+  outline: none;
+  background: var(--branco);
+  border-color: var(--vermelho-vivo);
+  box-shadow: 0 0 0 4px rgba(228, 38, 46, .15);
+}
+
+.campo__entrada--area {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.55;
+}
+
+.campo--invalido .campo__entrada {
+  border-color: var(--erro);
+  background: #fff4f3;
+}
+
+.campo--invalido .campo__entrada:focus {
+  box-shadow: 0 0 0 4px rgba(192, 23, 14, .14);
+}
+
+.campo__erro {
+  font-size: .8125rem;
+  font-weight: 500;
+  color: var(--erro);
+}
+
+.aviso-erro {
+  padding: .85rem 1.1rem;
+  border-radius: var(--raio-m);
+  background: #fff4f3;
+  border: 1px solid #f7cdc9;
+  color: #96130c;
+  font-size: .9375rem;
+  font-weight: 500;
+}
+
+.formulario__nota {
+  text-align: center;
+  font-size: .875rem;
+  color: var(--tinta-media);
+}
+
+/* sugestões rápidas */
+.atalhos {
+  margin-bottom: var(--e1);
+}
+
+.atalhos__titulo {
+  font-family: var(--fonte-tecnica);
+  font-size: .6875rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
+  margin-bottom: var(--e3);
+}
+
+.atalhos__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+.atalho {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  padding: .5rem .85rem;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--tinta-media);
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color var(--transicao), background var(--transicao),
+    border-color var(--transicao), transform var(--transicao), box-shadow var(--transicao);
+}
+
+.atalho__emoji {
+  font-size: .9375rem;
+  line-height: 1;
+}
+
+.atalho:hover {
+  color: var(--vermelho);
+  border-color: var(--vermelho-suave);
+  background: var(--vermelho-claro);
+  transform: translateY(-1px);
+}
+
+.atalho:active {
+  transform: translateY(0) scale(.97);
+}
+
+.atalho.esta-ativo {
+  color: var(--branco);
+  background: var(--vermelho);
+  border-color: var(--vermelho);
+  box-shadow: var(--sombra-vermelha);
+}
+
+/* "Outro problema" é uma ação, não uma etiqueta */
+.atalho--livre {
+  border-style: dashed;
+  color: var(--tinta-tenue);
+}
+
+/* -------------------------------------------------------------
+   11. SERVIÇOS
+------------------------------------------------------------- */
+.grade-servicos {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  /* todas as linhas com a mesma altura, independente do tamanho do texto */
+  grid-auto-rows: 1fr;
+  gap: var(--e4);
+}
+
+.servico {
+  /* colunas de altura igual, texto alinhado no topo */
+  display: flex;
+  flex-direction: column;
+  padding: var(--e5);
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-g);
+  transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+}
+
+.servico:hover {
+  transform: translateY(-4px);
+  border-color: var(--vermelho-suave);
+  box-shadow: var(--sombra-2);
+}
+
+.servico__icone {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: var(--e4);
+  border-radius: 14px;
+  background: var(--vermelho-claro);
+  color: var(--vermelho);
+  transition: background var(--transicao), color var(--transicao), transform var(--transicao);
+}
+
+.servico:hover .servico__icone {
+  background: var(--vermelho);
+  color: var(--branco);
+  transform: scale(1.06);
+}
+
+.servico__icone svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.servico__titulo {
+  font-size: 1.0625rem;
+  letter-spacing: -.02em;
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.servico__texto {
+  margin-top: var(--e1);
+  font-size: .9375rem;
+  color: var(--tinta-media);
+}
+
+/* -------------------------------------------------------------
+   12. RODAPÉ
+------------------------------------------------------------- */
+.rodape {
+  padding-block: var(--secao);
+  background: var(--nevoa);
+  border-top: 1px solid var(--borda);
+}
+
+.rodape__interno {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--e2);
+}
+
+.rodape__logo {
+  display: block;
+  width: 88px;
+  height: 84px;
+  border-radius: 16px;
+  background-color: #251113;
+  background-image: var(--logo);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: var(--sombra-1);
+  margin-bottom: var(--e4);
+}
+
+.rodape__lema {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: var(--tinta);
+  border-bottom: 2px solid var(--vermelho);
+  padding-bottom: var(--e1);
+}
+
+.rodape__texto {
+  font-size: .9375rem;
+  color: var(--tinta-media);
+}
+
+.rodape__contatos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--e2);
+  margin-block: var(--e5) var(--e4);
+}
+
+.contato {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: .6rem 1.1rem;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--tinta);
+  text-decoration: none;
+  transition: transform var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.contato:hover {
+  transform: translateY(-2px);
+  border-color: var(--vermelho-suave);
+  box-shadow: var(--sombra-1);
+}
+
+.contato__icone {
+  width: 19px;
+  height: 19px;
+  fill: var(--vermelho);
+  flex-shrink: 0;
+}
+
+.contato__icone--traco {
+  fill: none;
+  stroke: var(--vermelho);
+  stroke-width: 1.8;
+}
+
+.rodape__creditos {
+  margin-top: var(--e5);
+  font-family: var(--fonte-tecnica);
+  font-size: .75rem;
+  letter-spacing: .04em;
+  color: var(--tinta-tenue);
+}
+
+/* -------------------------------------------------------------
+   13. BOTÃO FLUTUANTE
+------------------------------------------------------------- */
+.flutuante {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.75rem);
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: .8rem 1.25rem .8rem 1rem;
+  border-radius: 999px;
+  background: var(--verde);
+  color: var(--branco);
+  font-size: .9375rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  box-shadow: 0 10px 26px -8px rgba(37, 211, 102, .7);
+  transition: transform var(--transicao), background var(--transicao);
+}
+
+.flutuante:hover {
+  background: var(--verde-escuro);
+  transform: translateY(-2px);
+}
+
+.flutuante__icone {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.flutuante__texto {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.flutuante__anel {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--verde);
+  animation: anel 3s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes anel {
+
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  20% {
+    opacity: .6;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+/* -------------------------------------------------------------
+   14. TELA DE PROCESSAMENTO
+------------------------------------------------------------- */
+.processando {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: var(--e5);
+  background: rgba(31, 20, 22, .45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: surgir 180ms ease-out;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.processando__cartao {
+  width: min(370px, 100%);
+  padding: var(--e6);
+  background: var(--branco);
+  border-radius: var(--raio-g);
+  box-shadow: var(--sombra-3);
+  animation: subir 260ms cubic-bezier(.22, .61, .36, 1);
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.passos {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e3);
+  margin-bottom: var(--e5);
+}
+
+.passo {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  font-size: .9375rem;
+  font-weight: 500;
+  color: var(--tinta-tenue);
+  opacity: .4;
+  transform: translateX(-4px);
+  transition: opacity 240ms ease, transform 240ms ease, color 240ms ease;
+}
+
+.passo.esta-ativo {
+  opacity: 1;
+  transform: none;
+  color: var(--tinta);
+}
+
+.passo__icone {
+  width: 1.35rem;
+  font-size: 1rem;
+  line-height: 1;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.barra {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--vermelho-claro);
+  overflow: hidden;
+}
+
+.barra__preenchimento {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--vermelho-vivo), var(--vermelho));
+  transition: width 1100ms linear;
+}
+
+/* -------------------------------------------------------------
+   15. ANIMAÇÕES DE ENTRADA
+------------------------------------------------------------- */
+.entrada {
+  opacity: 0;
+  animation: entrar 700ms cubic-bezier(.22, .61, .36, 1) forwards;
+  animation-delay: var(--atraso, 0ms);
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 620ms cubic-bezier(.22, .61, .36, 1),
+    transform 620ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.reveal.esta-visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* -------------------------------------------------------------
+   16. RESPONSIVIDADE — a base é o celular
+------------------------------------------------------------- */
+@media (min-width: 600px) {
+  .grade-servicos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 940px) {
+  .grade-servicos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 719px) {
+  .container {
+    width: min(1040px, 100% - 2.5rem);
+  }
+
+  .cabecalho__acao {
+    display: none;
+  }
+
+  .selos {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--e2);
+  }
+
+  /* espaço para o botão flutuante não cobrir o fim do rodapé */
+  .rodape {
+    padding-bottom: 6rem;
+  }
+}
+
+/* -------------------------------------------------------------
+   17. MOVIMENTO REDUZIDO
+------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .entrada,
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+  </style>
+
+  <noscript>
+    <style>
+      .reveal,
+      .entrada {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <a class="pular-link" href="#atendimento">Ir direto para o atendimento</a>
+
+  <!-- ============================================================
+       CABEÇALHO
+  ============================================================= -->
+  <header class="cabecalho" id="topo">
+    <div class="container cabecalho__interno">
+      <a class="marca" href="#topo" aria-label="Rick Auto Center — início">
+        <span class="marca__logo" aria-hidden="true"></span>
+        <span class="marca__texto">
+          <strong>Rick Auto Center</strong>
+          <small>Mecânica automotiva</small>
+        </span>
+      </a>
+      <a class="botao botao--suave cabecalho__acao" href="#atendimento">Solicitar atendimento</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         ABERTURA
+    ============================================================= -->
+    <section class="hero">
+      <div class="container hero__interno">
+        <p class="etiqueta entrada" style="--atraso:60ms">
+          <span class="etiqueta__ponto" aria-hidden="true"></span>
+          Atendimento pelo WhatsApp
+        </p>
+
+        <div class="hero__texto">
+          <h1 class="hero__titulo entrada" style="--atraso:140ms">
+            <span class="hero__saudacao">Olá! <span class="hero__mao" aria-hidden="true">👋</span></span>
+            Vamos entender rapidamente o que seu veículo precisa.
+          </h1>
+
+          <p class="hero__subtitulo entrada" style="--atraso:220ms">
+            São três informações e menos de 30 segundos. No final, abrimos o WhatsApp
+            com a sua mensagem já escrita e organizada.
+          </p>
+        </div>
+
+        <!-- ==========================================================
+             CARRO 3D
+             Volume feito em camadas: um corpo escuro deslocado atrás
+             (o lado distante), as superfícies superiores ligando os
+             dois, e o corpo iluminado na frente. A perspectiva e o
+             giro ficam no CSS.
+        =========================================================== -->
+        <div class="palco entrada" style="--atraso:300ms" aria-hidden="true">
+          <svg class="cena" viewBox="0 0 640 300" role="presentation" focusable="false">
+            <defs>
+              <path id="silhueta"
+                d="M66 202C66 184 73 173 89 169L152 153L220 147C233 145 241 141 249 133L292 93C300 85 312 81 324 81L408 81C422 81 434 86 442 96L480 141L552 153C566 156 574 167 574 183L574 203C574 213 566 219 556 219L512 219A36 36 0 0 0 440 219L232 219A36 36 0 0 0 160 219L84 219C73 219 66 213 66 203Z" />
+
+              <clipPath id="recorteCorpo">
+                <use href="#silhueta" />
+              </clipPath>
+
+              <linearGradient id="gradCorpo" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F2555B" />
+                <stop offset=".36" stop-color="#D4262E" />
+                <stop offset=".78" stop-color="#A50D14" />
+                <stop offset="1" stop-color="#7A060C" />
+              </linearGradient>
+
+              <linearGradient id="gradVidro" x1="0" y1="0" x2=".35" y2="1">
+                <stop offset="0" stop-color="#5E3D43" />
+                <stop offset=".5" stop-color="#331E22" />
+                <stop offset="1" stop-color="#1C1013" />
+              </linearGradient>
+
+              <linearGradient id="gradAro" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#F6F1F1" />
+                <stop offset="1" stop-color="#8F8385" />
+              </linearGradient>
+
+              <linearGradient id="gradBrilho" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                <stop offset=".5" stop-color="#fff" stop-opacity=".5" />
+                <stop offset="1" stop-color="#fff" stop-opacity="0" />
+              </linearGradient>
+
+              <radialGradient id="gradSombra">
+                <stop offset="0" stop-color="#3A1013" stop-opacity=".6" />
+                <stop offset="1" stop-color="#3A1013" stop-opacity="0" />
+              </radialGradient>
+
+              <filter id="difusa" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="7" />
+              </filter>
+            </defs>
+
+            <!-- riscos de velocidade -->
+            <g stroke="#F0AEB1" stroke-width="5" stroke-linecap="round">
+              <line class="risco" x1="6" y1="112" x2="52" y2="112" />
+              <line class="risco" x1="18" y1="146" x2="48" y2="146" />
+              <line class="risco" x1="2" y1="180" x2="44" y2="180" />
+            </g>
+
+            <!-- sombra projetada no chão -->
+            <ellipse class="sombra" cx="330" cy="256" rx="240" ry="15" fill="url(#gradSombra)" />
+
+            <!-- asfalto -->
+            <line x1="24" y1="254" x2="616" y2="254" stroke="#EADFDF" stroke-width="4" stroke-linecap="round" />
+            <line class="pista__tracos" x1="24" y1="274" x2="616" y2="274" stroke="#DCC8C8" stroke-width="5"
+              stroke-linecap="round" stroke-dasharray="46 30" />
+
+            <g class="carro">
+              <!-- lado distante do veículo, deslocado para cima e para trás -->
+              <g transform="translate(-13,-13)">
+                <circle cx="196" cy="219" r="33" fill="#2E1418" />
+                <circle cx="476" cy="219" r="33" fill="#2E1418" />
+                <use href="#silhueta" fill="#8A0C12" />
+              </g>
+
+              <!-- superfícies superiores: capô, teto e tampa traseira -->
+              <path d="M89 169 L220 147 L207 134 L76 156 Z" fill="#DE3A41" />
+              <path d="M324 81 L408 81 L395 68 L311 68 Z" fill="#EC4C53" />
+              <path d="M480 141 L552 153 L539 140 L467 128 Z" fill="#DE3A41" />
+
+              <!-- lataria -->
+              <use href="#silhueta" fill="url(#gradCorpo)" />
+
+              <!-- sombra da parte de baixo, recortada pela lataria -->
+              <g clip-path="url(#recorteCorpo)">
+                <rect x="50" y="198" width="560" height="40" fill="#4A050A" opacity=".35" />
+                <rect x="50" y="128" width="560" height="18" fill="#FF9BA0" opacity=".28" />
+              </g>
+
+              <!-- sombra dentro das caixas de roda -->
+              <g fill="none" stroke="#4A050A" stroke-width="7" opacity=".5" stroke-linecap="round">
+                <path d="M164 216 A32 32 0 0 1 228 216" />
+                <path d="M444 216 A32 32 0 0 1 508 216" />
+              </g>
+
+              <!-- vidros -->
+              <path d="M264 127 L302 90 L352 90 L352 127 Z" fill="url(#gradVidro)" />
+              <path d="M362 90 L406 90 C418 90 428 95 434 103 L452 127 L362 127 Z" fill="url(#gradVidro)" />
+              <path d="M270 124 L300 96 L316 96 L288 124 Z" fill="#fff" opacity=".14" />
+
+              <!-- vinco lateral e porta -->
+              <path d="M96 186 C220 176 400 174 566 186" fill="none" stroke="#FF7B80" stroke-width="2.5"
+                opacity=".45" stroke-linecap="round" />
+              <path d="M357 92 L357 206" stroke="#5E060B" stroke-width="2" opacity=".35" stroke-linecap="round" />
+              <path d="M300 158 L326 156" stroke="#FFC9CB" stroke-width="5" opacity=".8" stroke-linecap="round" />
+
+              <!-- brilho varrendo a lataria -->
+              <g clip-path="url(#recorteCorpo)">
+                <rect class="brilho" x="0" y="40" width="90" height="240" fill="url(#gradBrilho)" />
+              </g>
+
+              <!-- farol dianteiro -->
+              <ellipse cx="82" cy="181" rx="16" ry="10" fill="#FFE9B8" opacity=".55" filter="url(#difusa)" />
+              <path d="M68 176 L92 171 L95 184 L70 189 Z" fill="#FFF8E6" />
+
+              <!-- lanterna traseira -->
+              <ellipse class="lanterna" cx="562" cy="175" rx="14" ry="10" fill="#FF3B3B" opacity=".6"
+                filter="url(#difusa)" />
+              <path d="M550 166 L572 170 L572 184 L550 181 Z" fill="#FF4A4A" />
+
+              <!-- rodas -->
+              <g>
+                <circle cx="196" cy="219" r="35" fill="#1C1214" />
+                <circle cx="196" cy="219" r="22" fill="url(#gradAro)" />
+                <g class="roda__raios" stroke="#8A7E80" stroke-width="5" stroke-linecap="round">
+                  <circle cx="196" cy="219" r="19" fill="none" stroke="none" />
+                  <line x1="204" y1="219" x2="215" y2="219" />
+                  <line x1="200" y1="225.9" x2="205.5" y2="235.5" />
+                  <line x1="192" y1="225.9" x2="186.5" y2="235.5" />
+                  <line x1="188" y1="219" x2="177" y2="219" />
+                  <line x1="192" y1="212.1" x2="186.5" y2="202.5" />
+                  <line x1="200" y1="212.1" x2="205.5" y2="202.5" />
+                </g>
+                <circle cx="196" cy="219" r="5.5" fill="#6E6264" />
+              </g>
+
+              <g>
+                <circle cx="476" cy="219" r="35" fill="#1C1214" />
+                <circle cx="476" cy="219" r="22" fill="url(#gradAro)" />
+                <g class="roda__raios" stroke="#8A7E80" stroke-width="5" stroke-linecap="round">
+                  <circle cx="476" cy="219" r="19" fill="none" stroke="none" />
+                  <line x1="484" y1="219" x2="495" y2="219" />
+                  <line x1="480" y1="225.9" x2="485.5" y2="235.5" />
+                  <line x1="472" y1="225.9" x2="466.5" y2="235.5" />
+                  <line x1="468" y1="219" x2="457" y2="219" />
+                  <line x1="472" y1="212.1" x2="466.5" y2="202.5" />
+                  <line x1="480" y1="212.1" x2="485.5" y2="202.5" />
+                </g>
+                <circle cx="476" cy="219" r="5.5" fill="#6E6264" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <ul class="selos entrada" style="--atraso:380ms">
+          <li class="selo">
+            <svg class="selo__icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            Retorno rápido
+          </li>
+          <li class="selo">
+            <svg class="selo__icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            Equipe especializada
+          </li>
+          <li class="selo">
+            <svg class="selo__icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            Orçamento sem compromisso
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ATENDIMENTO
+    ============================================================= -->
+    <section class="secao secao--nevoa" id="atendimento">
+      <div class="container">
+        <div class="cartao reveal">
+          <div class="progresso">
+            <div class="progresso__linha">
+              <p class="progresso__rotulo" id="progresso-rotulo">Informações do veículo</p>
+              <span class="progresso__valor" id="progresso-valor">0%</span>
+            </div>
+            <div class="progresso__trilha" role="progressbar" aria-labelledby="progresso-rotulo" aria-valuemin="0"
+              aria-valuemax="100" aria-valuenow="0" id="progresso-trilha">
+              <span class="progresso__barra" id="progresso-barra"></span>
+            </div>
+          </div>
+
+          <!-- novalidate: a validação é feita pelo JavaScript, com mensagens próprias -->
+          <form class="formulario" id="formulario-atendimento" novalidate>
+            <div class="campo">
+              <label class="campo__rotulo" for="nome">Nome</label>
+              <input class="campo__entrada" type="text" id="nome" name="nome" placeholder="Exemplo: João Silva"
+                autocomplete="name" maxlength="60" required>
+              <p class="campo__erro" id="erro-nome" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label class="campo__rotulo" for="veiculo">Veículo</label>
+              <input class="campo__entrada" type="text" id="veiculo" name="veiculo"
+                placeholder="Exemplo: Honda Civic 2020" maxlength="60" required>
+              <p class="campo__erro" id="erro-veiculo" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label class="campo__rotulo" for="problema">Problema do veículo</label>
+
+              <div class="atalhos">
+                <p class="atalhos__titulo" id="rotulo-atalhos">Toque no que está acontecendo</p>
+                <div class="atalhos__lista" role="group" aria-labelledby="rotulo-atalhos">
+                  <button class="atalho" type="button" data-texto="Motor falhando">
+                    <span class="atalho__emoji" aria-hidden="true">🚗</span>Motor falhando
+                  </button>
+                  <button class="atalho" type="button" data-texto="Luz da injeção acesa">
+                    <span class="atalho__emoji" aria-hidden="true">⚠️</span>Luz da injeção acesa
+                  </button>
+                  <button class="atalho" type="button" data-texto="Problema nos freios">
+                    <span class="atalho__emoji" aria-hidden="true">🛑</span>Problema nos freios
+                  </button>
+                  <button class="atalho" type="button" data-texto="Suspensão com ruído">
+                    <span class="atalho__emoji" aria-hidden="true">🔧</span>Suspensão com ruído
+                  </button>
+                  <button class="atalho" type="button" data-texto="Ar-condicionado não gela">
+                    <span class="atalho__emoji" aria-hidden="true">❄️</span>Ar-condicionado
+                  </button>
+                  <button class="atalho" type="button" data-texto="Problema elétrico">
+                    <span class="atalho__emoji" aria-hidden="true">🔋</span>Problema elétrico
+                  </button>
+                  <button class="atalho" type="button" data-texto="Troca de óleo">
+                    <span class="atalho__emoji" aria-hidden="true">🛢️</span>Troca de óleo
+                  </button>
+                  <button class="atalho atalho--livre" type="button" data-livre="sim">
+                    <span class="atalho__emoji" aria-hidden="true">📋</span>Outro problema
+                  </button>
+                </div>
+              </div>
+
+              <textarea class="campo__entrada campo__entrada--area" id="problema" name="problema" rows="4"
+                maxlength="600" placeholder="Escreva com suas palavras ou toque nas opções acima." required></textarea>
+              <p class="campo__erro" id="erro-problema" hidden></p>
+            </div>
+
+            <p class="aviso-erro" id="aviso-erro" role="alert" hidden></p>
+
+            <button class="botao botao--principal" type="submit">
+              <svg class="botao__icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.14c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12a15.9 15.9 0 0 1-1.75-.65c-3.08-1.33-5.09-4.43-5.25-4.64-.15-.21-1.25-1.66-1.25-3.17s.79-2.25 1.07-2.56c.28-.31.61-.38.81-.38.2 0 .41 0 .58.01.19.01.44-.07.69.53.25.6.86 2.11.94 2.26.08.16.13.34.02.55-.1.21-.16.34-.31.52-.16.19-.33.42-.47.56-.16.16-.32.32-.14.63.19.31.83 1.36 1.77 2.2 1.22 1.09 2.24 1.42 2.55 1.58.31.16.5.13.68-.08.19-.21.79-.92 1-1.24.21-.31.41-.26.69-.16.28.11 1.79.84 2.1.99.31.16.51.23.58.36.08.13.08.75-.17 1.45z" />
+              </svg>
+              Enviar atendimento pelo WhatsApp
+            </button>
+
+            <p class="formulario__nota">Você confere a mensagem antes de enviar.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SERVIÇOS
+    ============================================================= -->
+    <section class="secao" id="servicos">
+      <div class="container">
+        <div class="secao__cabecalho reveal">
+          <p class="sobretitulo">Serviços</p>
+          <h2 class="secao__titulo">Como podemos ajudar?</h2>
+        </div>
+
+        <ul class="grade-servicos">
+          <li class="servico reveal">
+            <span class="servico__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+            </span>
+            <h3 class="servico__titulo">Mecânica Geral</h3>
+            <p class="servico__texto">Motor, embreagem, correias e reparos do dia a dia.</p>
+          </li>
+
+          <li class="servico reveal">
+            <span class="servico__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="3.4" />
+                <circle cx="12" cy="6.2" r="1" />
+                <circle cx="12" cy="17.8" r="1" />
+                <circle cx="6.2" cy="12" r="1" />
+                <circle cx="17.8" cy="12" r="1" />
+              </svg>
+            </span>
+            <h3 class="servico__titulo">Freios</h3>
+            <p class="servico__texto">Pastilhas, discos, fluido e freio de mão.</p>
+          </li>
+
+          <li class="servico reveal">
+            <span class="servico__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 4h10" />
+                <path d="M7 20h10" />
+                <path d="M8 7h8l-8 3h8l-8 3h8l-8 3h8" />
+              </svg>
+            </span>
+            <h3 class="servico__titulo">Suspensão</h3>
+            <p class="servico__texto">Amortecedores, molas, buchas e fim dos ruídos.</p>
+          </li>
+
+          <li class="servico reveal">
+            <span class="servico__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </span>
+            <h3 class="servico__titulo">Elétrica</h3>
+            <p class="servico__texto">Bateria, alternador, injeção e luzes no painel.</p>
+          </li>
+
+          <li class="servico reveal">
+            <span class="servico__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3v18" />
+                <path d="M4.2 7.5l15.6 9" />
+                <path d="M19.8 7.5l-15.6 9" />
+                <path d="M9.6 5.4 12 3l2.4 2.4" />
+                <path d="M9.6 18.6 12 21l2.4-2.4" />
+              </svg>
+            </span>
+            <h3 class="servico__titulo">Ar-condicionado</h3>
+            <p class="servico__texto">Higienização, recarga de gás e vazamentos.</p>
+          </li>
+
+          <li class="servico reveal">
+            <span class="servico__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2" />
+                <rect x="9" y="2" width="6" height="4" rx="1" />
+                <path d="m9 13 2 2 4-4" />
+              </svg>
+            </span>
+            <h3 class="servico__titulo">Revisão e manutenção</h3>
+            <p class="servico__texto">Óleo, filtros e checagem preventiva completa.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       RODAPÉ
+  ============================================================= -->
+  <footer class="rodape">
+    <div class="container rodape__interno">
+      <span class="rodape__logo" role="img" aria-label="Rick Auto Center"></span>
+
+      <p class="rodape__lema">Seu carro em boas mãos.</p>
+      <p class="rodape__texto">Atendimento rápido e especializado.</p>
+
+      <div class="rodape__contatos">
+        <a class="contato"
+          href="https://api.whatsapp.com/send/?phone=5511941844358&text&type=phone_number&app_absent=0&utm_source=ig"
+          target="_blank" rel="noopener">
+          <svg class="contato__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.14c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12a15.9 15.9 0 0 1-1.75-.65c-3.08-1.33-5.09-4.43-5.25-4.64-.15-.21-1.25-1.66-1.25-3.17s.79-2.25 1.07-2.56c.28-.31.61-.38.81-.38.2 0 .41 0 .58.01.19.01.44-.07.69.53.25.6.86 2.11.94 2.26.08.16.13.34.02.55-.1.21-.16.34-.31.52-.16.19-.33.42-.47.56-.16.16-.32.32-.14.63.19.31.83 1.36 1.77 2.2 1.22 1.09 2.24 1.42 2.55 1.58.31.16.5.13.68-.08.19-.21.79-.92 1-1.24.21-.31.41-.26.69-.16.28.11 1.79.84 2.1.99.31.16.51.23.58.36.08.13.08.75-.17 1.45z" />
+          </svg>
+          (11) 94184-4358
+        </a>
+
+        <a class="contato" href="https://www.instagram.com/rick.auto.center" target="_blank" rel="noopener">
+          <svg class="contato__icone contato__icone--traco" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.2" cy="6.8" r="1.2" />
+          </svg>
+          @rick.auto.center
+        </a>
+      </div>
+
+      <p class="rodape__texto">WhatsApp disponível em horário comercial.</p>
+      <p class="rodape__creditos">© <span id="ano">2026</span> Rick Auto Center</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       BOTÃO FLUTUANTE
+  ============================================================= -->
+  <a class="flutuante"
+    href="https://api.whatsapp.com/send/?phone=5511941844358&text&type=phone_number&app_absent=0&utm_source=ig"
+    target="_blank" rel="noopener" aria-label="Falar agora com a Rick Auto Center no WhatsApp">
+    <span class="flutuante__anel" aria-hidden="true"></span>
+    <svg class="flutuante__icone" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.14c-.25.69-1.44 1.32-1.99 1.4-.53.08-1.2.11-1.94-.12a15.9 15.9 0 0 1-1.75-.65c-3.08-1.33-5.09-4.43-5.25-4.64-.15-.21-1.25-1.66-1.25-3.17s.79-2.25 1.07-2.56c.28-.31.61-.38.81-.38.2 0 .41 0 .58.01.19.01.44-.07.69.53.25.6.86 2.11.94 2.26.08.16.13.34.02.55-.1.21-.16.34-.31.52-.16.19-.33.42-.47.56-.16.16-.32.32-.14.63.19.31.83 1.36 1.77 2.2 1.22 1.09 2.24 1.42 2.55 1.58.31.16.5.13.68-.08.19-.21.79-.92 1-1.24.21-.31.41-.26.69-.16.28.11 1.79.84 2.1.99.31.16.51.23.58.36.08.13.08.75-.17 1.45z" />
+    </svg>
+    <span class="flutuante__texto">Falar agora</span>
+  </a>
+
+  <!-- ============================================================
+       TELA DE PROCESSAMENTO
+  ============================================================= -->
+  <div class="processando" id="processando" role="status" aria-live="polite" hidden>
+    <div class="processando__cartao">
+      <ol class="passos">
+        <li class="passo"><span class="passo__icone">🔎</span> Analisando informações...</li>
+        <li class="passo"><span class="passo__icone">✓</span> Organizando dados do veículo...</li>
+        <li class="passo"><span class="passo__icone">✓</span> Preparando atendimento...</li>
+        <li class="passo"><span class="passo__icone">🚗</span> Encaminhando para Rick Auto Center...</li>
+      </ol>
+      <div class="barra"><span class="barra__preenchimento" id="barra"></span></div>
+    </div>
+  </div>
+  <!-- ==========================================================
+       COMPORTAMENTO
+  =========================================================== -->
+  <script>
+/* =============================================================
+   RICK AUTO CENTER — comportamento
+   JavaScript puro. Sem bibliotecas, sem backend, sem API externa.
+   ============================================================= */
+
+(function () {
+  'use strict';
+
+  /* -----------------------------------------------------------
+     CONFIGURAÇÃO — altere apenas esta parte quando precisar
+  ----------------------------------------------------------- */
+  var TELEFONE = '5511941844358';                                   // DDI + DDD + número
+  var PARAMETROS = '&type=phone_number&app_absent=0&utm_source=ig'; // parâmetros do link oficial
+  var DURACAO_PROCESSAMENTO = 1150;                                 // tela de processamento, em ms
+
+  /* -----------------------------------------------------------
+     ELEMENTOS
+  ----------------------------------------------------------- */
+  var formulario = document.getElementById('formulario-atendimento');
+  var campoProblema = document.getElementById('problema');
+  var processando = document.getElementById('processando');
+  var barra = document.getElementById('barra');
+  var avisoErro = document.getElementById('aviso-erro');
+  var botaoEnviar = formulario.querySelector('.botao--principal');
+  var atalhos = Array.prototype.slice.call(document.querySelectorAll('.atalho'));
+
+  var progresso = document.querySelector('.progresso');
+  var progressoRotulo = document.getElementById('progresso-rotulo');
+  var progressoValor = document.getElementById('progresso-valor');
+  var progressoBarra = document.getElementById('progresso-barra');
+  var progressoTrilha = document.getElementById('progresso-trilha');
+
+  // Cada campo com seu rótulo (usado no aviso) e sua mensagem de erro.
+  var CAMPOS = [
+    { id: 'nome', rotulo: 'Nome', mensagem: 'Informe seu nome para identificarmos seu atendimento.' },
+    { id: 'veiculo', rotulo: 'Veículo', mensagem: 'Informe o modelo do veículo.' },
+    { id: 'problema', rotulo: 'Problema do veículo', mensagem: 'Conte rapidamente o que está acontecendo.' }
+  ];
+
+  function valorDe(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+  function estaPreenchido(id) {
+    return valorDe(id).length >= 2;
+  }
+
+  /* -----------------------------------------------------------
+     INDICADOR DE PREENCHIMENTO
+  ----------------------------------------------------------- */
+  function atualizarProgresso() {
+    var prontos = CAMPOS.filter(function (campo) {
+      return estaPreenchido(campo.id);
+    }).length;
+
+    var porcentagem = Math.round((prontos / CAMPOS.length) * 100);
+    var completo = prontos === CAMPOS.length;
+
+    progressoBarra.style.width = porcentagem + '%';
+    progressoValor.textContent = porcentagem + '%';
+    progressoTrilha.setAttribute('aria-valuenow', String(porcentagem));
+    progresso.classList.toggle('esta-completo', completo);
+    progressoRotulo.textContent = completo ? 'Tudo pronto para enviar' : 'Informações do veículo';
+  }
+
+  /* -----------------------------------------------------------
+     VALIDAÇÃO
+  ----------------------------------------------------------- */
+  function limparErro(campo) {
+    var entrada = document.getElementById(campo.id);
+    var erro = document.getElementById('erro-' + campo.id);
+    entrada.closest('.campo').classList.remove('campo--invalido');
+    entrada.removeAttribute('aria-invalid');
+    erro.hidden = true;
+    erro.textContent = '';
+  }
+
+  function marcarErro(campo) {
+    var entrada = document.getElementById(campo.id);
+    var erro = document.getElementById('erro-' + campo.id);
+    entrada.closest('.campo').classList.add('campo--invalido');
+    entrada.setAttribute('aria-invalid', 'true');
+    erro.textContent = campo.mensagem;
+    erro.hidden = false;
+  }
+
+  function validar() {
+    var pendentes = [];
+
+    CAMPOS.forEach(function (campo) {
+      if (estaPreenchido(campo.id)) {
+        limparErro(campo);
+      } else {
+        marcarErro(campo);
+        pendentes.push(campo);
+      }
+    });
+
+    return pendentes;
+  }
+
+  // Ao digitar: atualiza o progresso e some com o erro daquele campo.
+  CAMPOS.forEach(function (campo) {
+    var entrada = document.getElementById(campo.id);
+    entrada.addEventListener('input', function () {
+      if (estaPreenchido(campo.id)) limparErro(campo);
+      atualizarProgresso();
+    });
+  });
+
+  /* -----------------------------------------------------------
+     SUGESTÕES RÁPIDAS
+     O campo de texto é a fonte da verdade: as sugestões apenas
+     acrescentam ou removem trechos separados por vírgula.
+  ----------------------------------------------------------- */
+  function emPartes(texto) {
+    return texto.split(/,\s*/).map(function (parte) {
+      return parte.trim();
+    }).filter(Boolean);
+  }
+
+  function sincronizarAtalhos() {
+    var escritos = emPartes(campoProblema.value).map(function (parte) {
+      return parte.toLowerCase();
+    });
+
+    atalhos.forEach(function (atalho) {
+      if (atalho.dataset.livre) return;
+      var ativo = escritos.indexOf(atalho.dataset.texto.toLowerCase()) !== -1;
+      atalho.classList.toggle('esta-ativo', ativo);
+      atalho.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    });
+  }
+
+  atalhos.forEach(function (atalho) {
+    if (!atalho.dataset.livre) atalho.setAttribute('aria-pressed', 'false');
+
+    atalho.addEventListener('click', function () {
+      // "Outro problema" não escreve nada: só leva a pessoa para o campo,
+      // porque a palavra em si não ajudaria a oficina a entender o caso.
+      if (atalho.dataset.livre) {
+        campoProblema.focus();
+        campoProblema.setSelectionRange(campoProblema.value.length, campoProblema.value.length);
+        return;
+      }
+
+      var texto = atalho.dataset.texto;
+      var lista = emPartes(campoProblema.value);
+      var posicao = -1;
+
+      lista.forEach(function (parte, indice) {
+        if (parte.toLowerCase() === texto.toLowerCase()) posicao = indice;
+      });
+
+      if (posicao === -1) {
+        lista.push(texto);          // acrescenta
+      } else {
+        lista.splice(posicao, 1);   // toca de novo: remove
+      }
+
+      campoProblema.value = lista.join(', ');
+      sincronizarAtalhos();
+      ajustarAltura();
+      atualizarProgresso();
+      if (estaPreenchido('problema')) limparErro(CAMPOS[2]);
+    });
+  });
+
+  campoProblema.addEventListener('input', sincronizarAtalhos);
+
+  // O campo de texto cresce conforme a pessoa escreve.
+  function ajustarAltura() {
+    campoProblema.style.height = 'auto';
+    campoProblema.style.height = campoProblema.scrollHeight + 'px';
+  }
+
+  campoProblema.addEventListener('input', ajustarAltura);
+
+  /* -----------------------------------------------------------
+     MENSAGEM DO WHATSAPP
+  ----------------------------------------------------------- */
+  function montarLink() {
+    var texto =
+      'Olá, Rick Auto Center!\n\n' +
+      'Novo pedido de atendimento.\n\n' +
+      '👤 Cliente:\n' + valorDe('nome') + '\n\n' +
+      '🚗 Veículo:\n' + valorDe('veiculo') + '\n\n' +
+      '🔧 Relato:\n' + valorDe('problema') + '\n\n' +
+      'O cliente deseja realizar um atendimento.';
+
+    return 'https://api.whatsapp.com/send/?phone=' + TELEFONE +
+      '&text=' + encodeURIComponent(texto) + PARAMETROS;
+  }
+
+  /* -----------------------------------------------------------
+     TELA DE PROCESSAMENTO
+  ----------------------------------------------------------- */
+  function processar(aoTerminar) {
+    var passos = processando.querySelectorAll('.passo');
+    var intervalo = Math.floor(DURACAO_PROCESSAMENTO / (passos.length + 1));
+
+    processando.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    // a barra precisa de um quadro para animar a partir do zero
+    barra.style.width = '0';
+    requestAnimationFrame(function () {
+      barra.style.width = '100%';
+    });
+
+    passos.forEach(function (passo, indice) {
+      setTimeout(function () {
+        passo.classList.add('esta-ativo');
+      }, indice * intervalo);
+    });
+
+    setTimeout(aoTerminar, DURACAO_PROCESSAMENTO);
+  }
+
+  function encerrarProcessamento() {
+    processando.hidden = true;
+    document.body.style.overflow = '';
+    barra.style.width = '0';
+    processando.querySelectorAll('.passo').forEach(function (passo) {
+      passo.classList.remove('esta-ativo');
+    });
+    botaoEnviar.disabled = false;
+  }
+
+  /* -----------------------------------------------------------
+     ENVIO
+  ----------------------------------------------------------- */
+  formulario.addEventListener('submit', function (evento) {
+    evento.preventDefault();
+
+    var pendentes = validar();
+
+    if (pendentes.length > 0) {
+      var nomes = pendentes.map(function (campo) { return campo.rotulo; });
+      avisoErro.textContent = pendentes.length === 1
+        ? 'Falta preencher: ' + nomes[0] + '.'
+        : 'Faltam preencher: ' + nomes.join(', ') + '.';
+      avisoErro.hidden = false;
+      document.getElementById(pendentes[0].id).focus();
+      return;
+    }
+
+    avisoErro.hidden = true;
+    botaoEnviar.disabled = true;
+
+    var link = montarLink();
+
+    // No computador abrimos a aba já no clique: se esperarmos o fim da
+    // animação, o bloqueador de pop-ups barra a abertura.
+    // No celular seguimos na mesma aba, e o sistema entrega para o app.
+    var ehCelular = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile/i.test(navigator.userAgent);
+    var aba = null;
+
+    if (!ehCelular) {
+      try {
+        aba = window.open('', '_blank');
+      } catch (e) {
+        aba = null;
+      }
+    }
+
+    processar(function () {
+      if (aba && !aba.closed) {
+        aba.location.href = link;
+        encerrarProcessamento();
+      } else {
+        window.location.href = link;
+      }
+    });
+  });
+
+  // Se a pessoa voltar do WhatsApp para a página, tudo volta ao normal.
+  window.addEventListener('pageshow', encerrarProcessamento);
+
+  /* -----------------------------------------------------------
+     CABEÇALHO: ganha borda ao rolar a página
+  ----------------------------------------------------------- */
+  var cabecalho = document.querySelector('.cabecalho');
+
+  window.addEventListener('scroll', function () {
+    cabecalho.classList.toggle('esta-rolado', window.scrollY > 8);
+  }, { passive: true });
+
+  /* -----------------------------------------------------------
+     ENTRADA DAS SEÇÕES AO ROLAR
+  ----------------------------------------------------------- */
+  var alvos = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada, indice) {
+        if (!entrada.isIntersecting) return;
+        setTimeout(function () {
+          entrada.target.classList.add('esta-visivel');
+        }, indice * 70);
+        observador.unobserve(entrada.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    alvos.forEach(function (alvo) { observador.observe(alvo); });
+  } else {
+    alvos.forEach(function (alvo) { alvo.classList.add('esta-visivel'); });
+  }
+
+  /* -----------------------------------------------------------
+     ESTADO INICIAL
+  ----------------------------------------------------------- */
+  var ano = document.getElementById('ano');
+  if (ano) ano.textContent = new Date().getFullYear();
+
+  atualizarProgresso();
+  sincronizarAtalhos();
+})();
+
+  </script>
+</body>
+
+</html>
